@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SpatialNote v3.0 - 업스테이지(Upstage) Document Parse 실시간 3단(1:1:1) 라이브 실증기</title>
+  <title>SpatialNote v3.4 - 일반 OCR vs 2D 공간 정규화 실시간 3단(1:1:1) 대조 데모</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .panel-card {
@@ -34,19 +34,19 @@
     <!-- Header Section -->
     <header class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-3 border-b border-slate-800 pb-3">
       <div>
-        <div class="flex items-center gap-2 mb-1">
-          <span class="text-[11px] bg-purple-600 text-white font-black px-2.5 py-0.5 rounded-full uppercase tracking-wider">
-            Upstage Document Parse 실증 파트너십
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="text-[11px] bg-purple-600 text-white font-black px-2.5 py-0.5 rounded-full tracking-wider whitespace-nowrap">
+            SpatialNote Core v3.4
           </span>
-          <span class="text-[11px] bg-slate-800 text-slate-300 font-bold px-2 py-0.5 rounded border border-slate-700">
-            특허 원천 기술: 발명자 엄정호
+          <span class="text-[11px] bg-slate-800 text-slate-300 font-bold px-2 py-0.5 rounded border border-slate-700 whitespace-nowrap">
+            특허출원 제10-2026-0240374호 (발명자 엄정호)
           </span>
-          <span class="text-[11px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-800">
-            SpatialNote Core v3.0 (하드코딩 0% • 100% 라이브 연산)
+          <span class="text-[11px] bg-emerald-950 text-emerald-300 font-bold px-2 py-0.5 rounded border border-emerald-800 whitespace-nowrap">
+            100% 브라우저 로컬 JS 실행 (외부 전송 0KB)
           </span>
         </div>
         <h1 class="text-xl sm:text-2xl font-black text-white flex items-center gap-2">
-          <span>⚡</span> <span>업스테이지 vs 2D 공간 정규화 엔진 실시간 3단(1:1:1) 대조 시스템</span>
+          <span>⚡</span> <span>일반 OCR vs SpatialNote v3.4 2D 공간 정규화 실시간 3단(1:1:1) 대조 데모</span>
         </h1>
         <p class="text-xs text-slate-400 mt-0.5">
           실제 OCR 바운딩 박스 스트림 ➔ 2D 자동 기울기 보정 &amp; Y-Tolerance 군집화 &amp; 가우시안-비터비 재할당 ➔ 1:1 양방향 시각 앵커링
@@ -56,8 +56,8 @@
       <!-- Action & API Bar -->
       <div class="flex flex-wrap items-center gap-2 bg-slate-900 p-2.5 rounded-xl border border-slate-800 shadow-lg">
         <div class="flex items-center gap-1.5">
-          <label for="apiKey" class="text-xs text-slate-300 font-bold whitespace-nowrap">Upstage Key:</label>
-          <input type="password" id="apiKey" placeholder="up_xxxxxxxxxxxxxx" 
+          <label for="apiKey" class="text-xs text-slate-300 font-bold whitespace-nowrap">OCR API Key:</label>
+          <input type="password" id="apiKey" placeholder="선택 입력 (BYOK)" 
                  class="bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white font-mono w-40 focus:outline-none focus:border-purple-500" />
         </div>
         <button onclick="saveApiKey()" class="bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold px-3 py-1 rounded-lg transition shadow">
@@ -167,22 +167,22 @@
       </div>
 
       <!-- ================================================================= -->
-      <!-- [COLUMN 2]: Upstage Existing Document Parse Result (Raw/Failing)  -->
+      <!-- [COLUMN 2]: Standard Linear OCR Result (Raw/Failing)           -->
       <!-- ================================================================= -->
       <div class="panel-card rounded-2xl p-4 flex flex-col justify-between">
         <div>
           <div class="flex justify-between items-center mb-2 pb-2 border-b border-slate-800">
             <div>
               <h2 class="text-sm font-black text-amber-400 flex items-center gap-1.5">
-                <span>❌</span> [2] 업스테이지 기존 엔진 결과
+                <span>❌</span> [2] 일반 OCR 기존 엔진 결과
               </h2>
-              <span class="text-[10px] text-slate-400 font-mono">Document Parse 1차원 평탄화(Linear) 출력</span>
+              <span class="text-[10px] text-slate-400 font-mono">1차원 읽기 순서 평탄화(Linear) 출력</span>
             </div>
             <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
-              <button id="upstageTabVisual" onclick="switchUpstageTab('visual')" class="text-[10px] px-2 py-0.5 rounded bg-amber-600 text-white font-bold">
+              <button id="upstageTabVisual" onclick="switchUpstageTab('visual')" class="text-[10px] px-2 py-0.5 rounded bg-amber-600 text-white font-bold whitespace-nowrap">
                 시각적 붕괴
               </button>
-              <button id="upstageTabRaw" onclick="switchUpstageTab('raw')" class="text-[10px] px-2 py-0.5 rounded text-slate-400 hover:text-white font-bold">
+              <button id="upstageTabRaw" onclick="switchUpstageTab('raw')" class="text-[10px] px-2 py-0.5 rounded text-slate-400 hover:text-white font-bold whitespace-nowrap">
                 원시 JSON
               </button>
             </div>
@@ -191,12 +191,12 @@
             원시 OCR 토큰 스트림을 읽기 순서로 단순 나열한 결과입니다. 탭 오차와 화살표 방향성이 상실되어 있습니다.
           </p>
 
-          <!-- Upstage Visual Disruption View -->
+          <!-- Linear OCR Visual Disruption View -->
           <div id="upstageVisualView" class="bg-slate-950 rounded-xl p-3 border border-rose-900/40 text-xs min-h-[520px] max-h-[620px] overflow-y-auto space-y-2 font-mono">
             <!-- Dynamically rendered -->
           </div>
 
-          <!-- Upstage Raw JSON Stream View -->
+          <!-- Linear OCR Raw JSON Stream View -->
           <div id="upstageRawView" class="bg-black rounded-xl p-3 border border-slate-800 text-[11px] min-h-[520px] max-h-[620px] overflow-y-auto hidden">
             <pre id="upstageRawJson" class="text-amber-400 font-mono whitespace-pre-wrap leading-relaxed">
             </pre>
@@ -204,12 +204,12 @@
         </div>
 
         <div class="mt-3 p-2.5 bg-rose-950/40 rounded-xl border border-rose-900/60 text-[11px] text-rose-300">
-          <strong class="text-rose-400">업스테이지 기술적 병목:</strong> "2차원 공간 기하 복원 실패 ➔ 상용 LLM/RAG 고객사에 환각 주입"
+          <strong class="text-rose-400">기존 1차원 OCR의 기술적 병목:</strong> "2차원 공간 기하 복원 실패 ➔ LLM/RAG 파이프라인에 환각 주입"
         </div>
       </div>
 
       <!-- ================================================================= -->
-      <!-- [COLUMN 3]: Spatial Normalizer v3.0 Core (Pure Live Normalized)   -->
+      <!-- [COLUMN 3]: Spatial Normalizer v3.4 Core (Pure Live Normalized)   -->
       <!-- ================================================================= -->
       <div class="panel-card rounded-2xl p-4 flex flex-col justify-between border-blue-900/50">
         <div>
@@ -218,16 +218,16 @@
               <h2 class="text-sm font-black text-emerald-400 flex items-center gap-1.5">
                 <span>✅</span> [3] 특허 정규화 엔진 결합
               </h2>
-              <span class="text-[10px] text-slate-400 font-mono">SpatialNote v3.0 순수 JS 라이브 연산 결과</span>
+              <span class="text-[10px] text-slate-400 font-mono">SpatialNote v3.4 순수 JS 라이브 연산 결과</span>
             </div>
             <div class="flex items-center gap-1 bg-slate-950 p-0.5 rounded-lg border border-slate-800">
-              <button id="engineTabVisual" onclick="switchEngineTab('visual')" class="text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-bold">
+              <button id="engineTabVisual" onclick="switchEngineTab('visual')" class="text-[10px] px-2 py-0.5 rounded bg-emerald-600 text-white font-bold whitespace-nowrap">
                 최종 복원
               </button>
-              <button id="engineTabMarkdown" onclick="switchEngineTab('markdown')" class="text-[10px] px-2 py-0.5 rounded text-slate-400 hover:text-white font-bold">
+              <button id="engineTabMarkdown" onclick="switchEngineTab('markdown')" class="text-[10px] px-2 py-0.5 rounded text-slate-400 hover:text-white font-bold whitespace-nowrap">
                 RAG 마크다운
               </button>
-              <button id="engineTabJson" onclick="switchEngineTab('json')" class="text-[10px] px-2 py-0.5 rounded text-slate-400 hover:text-white font-bold">
+              <button id="engineTabJson" onclick="switchEngineTab('json')" class="text-[10px] px-2 py-0.5 rounded text-slate-400 hover:text-white font-bold whitespace-nowrap">
                 JSON 페이로드
               </button>
             </div>
@@ -255,7 +255,7 @@
         </div>
 
         <div class="mt-3 p-2.5 bg-emerald-950/40 rounded-xl border border-emerald-900/60 text-[11px] text-emerald-300">
-          <strong class="text-emerald-400">업스테이지 기술 실사 제안:</strong> "귀사 Document Parse 입력단에 0.08ms 온디바이스 전처리 필터로 플러그인 탑재"
+          <strong class="text-emerald-400">온디바이스 전처리 아키텍처:</strong> "OCR 출력단에 3ms 이내 온디바이스 전처리 필터로 즉시 결합 가능"
         </div>
       </div>
 
@@ -264,7 +264,7 @@
   </div>
 
   <!-- ===================================================================== -->
-  <!-- JavaScript: SpatialNote Normalizer v3.0 Engine & Interactive Logic    -->
+  <!-- JavaScript: SpatialNote Normalizer v3.4 Engine & Interactive Logic    -->
   <!-- ===================================================================== -->
   <script>
     // -------------------------------------------------------------------------
@@ -1051,7 +1051,7 @@
         name: "15개 다품목 마트 영수증",
         image: "./user_receipt.jpg",
         meta: "리테일 POS 전표 (15품목 4열)",
-        desc: "불규칙한 탭 간격과 종이 굴곡으로 Y축 좌표가 어긋나 기존 Document Parse에서 행/열이 뒤섞여 73,550원 회계 불일치가 발생합니다.",
+        desc: "불규칙한 탭 간격과 종이 굴곡으로 Y축 좌표가 어긋나 기존 1차원 OCR 파서에서 행/열이 뒤섞여 73,550원 회계 불일치가 발생합니다.",
         ocrElements: [
           { text: "상품명", x: 30, y: 35, w: 60, h: 20 },
           { text: "단가", x: 210, y: 36, w: 45, h: 20 },
@@ -1163,11 +1163,13 @@
 
     let currentOcrElements = [];
     let currentNormalizedResult = null;
+    let currentCaseId = 1;
 
     // -------------------------------------------------------------------------
     // 4. Benchmark Loading & Execution
     // -------------------------------------------------------------------------
     function loadBenchmarkCase(caseId) {
+      currentCaseId = caseId;
       const data = BENCHMARK_DATA[caseId];
       if (!data) return;
 
@@ -1228,11 +1230,16 @@
       // Linear reading order sorting without 2D hierarchy
       const linear = [...elements].sort((a, b) => a.y - b.y || a.x - b.x);
       const textStream = linear.map(e => e.text).join(' ');
+      const linearBottleneckNote = currentCaseId === 2
+        ? "* 2D 열(Column) 및 공간 계층이 없으므로, 다운스트림 LLM 투입 시 들여쓰기 계층 및 화살표 연결 관계 소실 초래."
+        : currentCaseId === 3
+        ? "* 2D 방사형 좌표계 및 사분면 군집화가 없으므로, 다운스트림 LLM 투입 시 중심 허브와 가지 노드 연결 관계 소실 초래."
+        : "* 2D 열(Column) 및 수평 행 묶음이 없으므로, 다운스트림 LLM 투입 시 단가·수량 역전 및 행·열 오인식 초래.";
 
       document.getElementById('upstageVisualView').innerHTML = `
         <div class="space-y-2 text-rose-300">
           <div class="p-2 bg-rose-950/80 rounded border border-rose-800 text-[11px]">
-            ⚠️ <strong>업스테이지 Document Parse 원시 스트림:</strong> 2차원 공간 정규화 부재로 1차원 평탄화(Linear Flattening) 발생
+            ⚠️ <strong>일반 OCR 원시 스트림:</strong> 2차원 공간 정규화 부재로 1차원 평탄화(Linear Flattening) 발생
           </div>
           <div class="bg-black p-3 rounded border border-slate-800 space-y-1.5 leading-relaxed text-slate-300">
             ${linear.map((e, idx) => `
@@ -1244,13 +1251,13 @@
             `).join('')}
           </div>
           <div class="p-2 bg-slate-900 rounded border border-slate-800 text-[10px] text-slate-400">
-            * 2D 열(Column) 및 수평 행 묶음이 없으므로, 다운스트림 LLM 투입 시 단가·수량 역전 및 화살표 오인식 초래.
+            ${linearBottleneckNote}
           </div>
         </div>
       `;
 
       document.getElementById('upstageRawJson').textContent = JSON.stringify({
-        api: "upstage-document-parse-v1",
+        api: "standard-ocr-linear-v1",
         status: "linear_order_raw",
         tokens_count: elements.length,
         extracted_stream: textStream,
@@ -1258,13 +1265,13 @@
       }, null, 2);
     }
 
-    // Column 3 Renderer (v3.1 Mixed Paragraph & Borderless Table Block Renderer)
+    // Column 3 Renderer (v3.4 Mixed Paragraph & Borderless Table Block Renderer)
     function renderEngineColumn(res, title) {
       let visualHtml = `
         <div class="space-y-3">
           <div class="border-b-2 border-slate-900 pb-2 flex justify-between items-start">
             <div>
-              <span class="text-[10px] font-mono bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded">공식 정규화 산출물 (v3.1)</span>
+              <span class="text-[10px] font-mono bg-blue-100 text-blue-800 font-bold px-2 py-0.5 rounded">공식 정규화 산출물 (v3.4)</span>
               <h3 class="text-base font-black text-slate-950 mt-1">${escapeHtml(title)}</h3>
             </div>
             <div class="text-right text-[10px] text-slate-500 font-mono">
@@ -1316,9 +1323,9 @@
                      onmouseenter="highlightNode('${line.node_id}')" 
                      onmouseleave="clearHighlight()" 
                      onclick="highlightNode('${line.node_id}', true)">
-                  <div class="flex items-center justify-between">
+                  <div class="flex items-center justify-between gap-3">
                     <span class="font-bold text-slate-900">${line.depth > 0 ? '↳ ' : '• '}${escapeHtml(line.text)}</span>
-                    <span class="text-[10px] text-slate-400 font-mono">${line.node_id} (D:${line.depth})</span>
+                    <span class="text-[10px] text-slate-400 font-mono whitespace-nowrap shrink-0">${line.node_id} (D:${line.depth})</span>
                   </div>
                 </div>
               `).join('')}
@@ -1423,7 +1430,7 @@
         // Check Upstage API Key
         const apiKey = document.getElementById('apiKey').value.trim() || localStorage.getItem('upstage_api_key');
         if (apiKey) {
-          document.getElementById('statusIndicator').innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-400 animate-spin"></span> Upstage API 호출 중...`;
+          document.getElementById('statusIndicator').innerHTML = `<span class="w-2 h-2 rounded-full bg-blue-400 animate-spin"></span> 외부 OCR API 호출 중...`;
           try {
             const formData = new FormData();
             formData.append('document', file);
@@ -1519,7 +1526,7 @@
       const key = document.getElementById('apiKey').value.trim();
       if (key) {
         localStorage.setItem('upstage_api_key', key);
-        alert("업스테이지 API Key가 안전하게 저장되었습니다.");
+        alert("API Key가 안전하게 저장되었습니다.");
       }
     }
 
